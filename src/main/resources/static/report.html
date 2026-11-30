@@ -1,0 +1,804 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Report an Issue | Karnataka Infrastructure Monitor</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet">
+
+    <style>
+        body {
+            background: #f2f6fc;
+            font-family: "Segoe UI", Arial, sans-serif;
+            color: #18365d;
+        }
+
+        .top-header {
+            background: linear-gradient(110deg, #061e43, #104d91);
+            color: white;
+            padding: 20px 5%;
+        }
+
+        .top-header h2 {
+            font-size: 23px;
+            font-weight: 700;
+            margin: 0;
+        }
+
+        .top-header p {
+            margin: 4px 0 0;
+            color: #d6e7ff;
+            font-size: 13px;
+        }
+
+        .navbar-custom {
+            background: white;
+            padding: 12px 4%;
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 10px;
+            box-shadow: 0 3px 12px rgba(0,0,0,.07);
+        }
+
+        .navbar-custom a {
+            text-decoration: none;
+            color: #082b59;
+            padding: 9px 17px;
+            border-radius: 25px;
+            font-weight: 600;
+        }
+
+        .navbar-custom a:hover,
+        .navbar-custom a.active {
+            background: #082b59;
+            color: white;
+        }
+
+        .form-container {
+            max-width: 850px;
+            margin: 35px auto;
+            background: white;
+            padding: 35px;
+            border-radius: 17px;
+            box-shadow: 0 5px 20px rgba(20,65,120,.08);
+            border: 1px solid #e0e9f6;
+        }
+
+        .form-title {
+            color: #082b59;
+            font-weight: 750;
+            font-size: 27px;
+        }
+
+        .form-subtitle {
+            color: #637991;
+            font-size: 14px;
+        }
+
+        .section-title {
+            color: #104d91;
+            font-weight: 700;
+            font-size: 17px;
+            border-bottom: 1px solid #e5edf7;
+            padding-bottom: 10px;
+            margin: 25px 0 18px;
+        }
+
+        .form-label {
+            font-weight: 600;
+            color: #294663;
+            font-size: 14px;
+        }
+
+        .form-control,
+        .form-select {
+            padding: 11px 13px;
+            border-color: #d8e3f0;
+            border-radius: 9px;
+        }
+
+        .form-control:focus,
+        .form-select:focus {
+            border-color: #2469b4;
+            box-shadow: 0 0 0 3px rgba(36,105,180,.12);
+        }
+
+        .submit-btn {
+            background: linear-gradient(110deg, #082b59, #1768b8);
+            color: white;
+            border: none;
+            border-radius: 9px;
+            padding: 13px;
+            font-weight: 700;
+        }
+
+        .submit-btn:hover {
+            background: #104d91;
+            color: white;
+        }
+
+        .location-btn {
+            background: #e8f2ff;
+            color: #104d91;
+            border: 1px solid #b9d5f5;
+            border-radius: 9px;
+            padding: 11px 15px;
+            font-weight: 600;
+        }
+
+        .location-btn:hover {
+            background: #d8eaff;
+        }
+
+        .photo-preview {
+            display: none;
+            max-width: 100%;
+            max-height: 280px;
+            object-fit: contain;
+            border-radius: 12px;
+            border: 1px solid #d8e3f0;
+            margin-top: 15px;
+        }
+
+        .footer {
+            background: #061f45;
+            color: white;
+            padding: 22px 5%;
+            text-align: center;
+            font-size: 13px;
+            margin-top: 40px;
+        }
+
+        @media(max-width: 600px) {
+            .form-container {
+                margin: 20px 12px;
+                padding: 22px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<header class="top-header">
+    <div class="container">
+        <h2><i class="bi bi-buildings-fill"></i> Karnataka Infrastructure Monitor</h2>
+        <p>Building a Better and Well-Maintained Karnataka</p>
+    </div>
+</header>
+
+<nav class="navbar-custom">
+    <a href="/index.html">
+        <i class="bi bi-house"></i> Home
+    </a>
+
+    <a href="/dashboard.html">
+        <i class="bi bi-grid"></i> Dashboard
+    </a>
+
+    <a href="/report.html" class="active">
+        <i class="bi bi-exclamation-circle"></i> Report Issue
+    </a>
+
+    <a href="/issues.html">
+        <i class="bi bi-clipboard-check"></i> Complaints
+    </a>
+
+    <a href="/assets.html">
+        <i class="bi bi-buildings"></i> Assets
+    </a>
+
+    <a href="/admin.html" id="adminLink" style="display:none;">
+        <i class="bi bi-gear"></i> Admin
+    </a>
+
+    <a href="/super-admin.html" id="superAdminLink" style="display:none;">
+        <i class="bi bi-shield-lock"></i> Super Admin
+    </a>
+</nav>
+
+<div class="container">
+    <div class="form-container">
+
+        <div class="text-center mb-4">
+            <h1 class="form-title">Report a Public Infrastructure Issue</h1>
+            <p class="form-subtitle">
+                Help improve public infrastructure by reporting an issue in your district.
+            </p>
+        </div>
+
+        <form id="issueForm">
+
+            <h5 class="section-title">
+                <i class="bi bi-exclamation-triangle"></i> Issue Information
+            </h5>
+
+            <div class="mb-3">
+                <label class="form-label">Issue Category *</label>
+                <select class="form-select" id="category" required>
+                    <option value="">Select Category</option>
+                    <option>Electricity</option>
+                    <option>Roads</option>
+                    <option>Water Supply</option>
+                    <option>Drainage</option>
+                    <option>Public Toilets</option>
+                    <option>Parks</option>
+                    <option>Bus Shelters</option>
+                    <option>Community Buildings</option>
+                    <option>Other</option>
+                </select>
+            </div>
+
+            <div class="mb-3">
+                <label class="form-label">Description *</label>
+                <textarea class="form-control" id="description"
+                    rows="4"
+                    placeholder="Describe the problem in detail..."
+                    required></textarea>
+            </div>
+
+            <h5 class="section-title">
+                <i class="bi bi-geo-alt"></i> Location Information
+            </h5>
+
+            <div class="mb-3">
+                <label class="form-label">State</label>
+                <input type="text" class="form-control"
+                    value="Karnataka" readonly>
+            </div>
+
+            <div class="row">
+                <div class="col-md-6 mb-3">
+                    <label class="form-label">District *</label>
+                    <select class="form-select" id="district" required>
+                        <option value="">Select District</option>
+                        <option>Bagalkot</option>
+                        <option>Ballari</option>
+                        <option>Belagavi</option>
+                        <option>Bengaluru Rural</option>
+                        <option>Bengaluru Urban</option>
+                        <option>Bidar</option>
+                        <option>Chamarajanagar</option>
+                        <option>Chikkaballapur</option>
+                        <option>Chikkamagaluru</option>
+                        <option>Chitradurga</option>
+                        <option>Dakshina Kannada</option>
+                        <option>Davanagere</option>
+                        <option>Dharwad</option>
+                        <option>Gadag</option>
+                        <option>Hassan</option>
+                        <option>Haveri</option>
+                        <option>Kalaburagi</option>
+                        <option>Kodagu</option>
+                        <option>Kolar</option>
+                        <option>Koppal</option>
+                        <option>Mandya</option>
+                        <option>Mysuru</option>
+                        <option>Raichur</option>
+                        <option>Ramanagara</option>
+                        <option>Shivamogga</option>
+                        <option>Tumakuru</option>
+                        <option>Udupi</option>
+                        <option>Uttara Kannada</option>
+                        <option>Vijayapura</option>
+                        <option>Vijayanagara</option>
+                        <option>Yadgir</option>
+                    </select>
+                </div>
+
+                <div class="col-md-6 mb-3">
+                    <label class="form-label">City / Town *</label>
+                    <input type="text" class="form-control"
+                        id="city"
+                        placeholder="Enter city or town"
+                        required>
+                </div>
+            </div>
+
+            <div class="mb-3">
+                <label class="form-label">Street / Exact Location *</label>
+                <input type="text" class="form-control"
+                    id="location"
+                    placeholder="Street, area, landmark or nearby place"
+                    required>
+            </div>
+
+            <div class="mb-3">
+                <label class="form-label">GPS Location</label>
+                <p class="text-muted small">
+                    Click below to automatically detect your current location.
+                    You can also enter the address manually.
+                </p>
+
+                <button type="button" class="location-btn" id="gpsButton">
+                    <i class="bi bi-crosshair"></i>
+                    Use My Current Location
+                </button>
+
+                <div id="gpsMessage" class="small mt-2"></div>
+
+                <div class="row mt-2">
+                    <div class="col-md-6 mb-2">
+                        <label class="form-label">Latitude</label>
+                        <input type="number" step="any"
+                            class="form-control"
+                            id="latitude"
+                            placeholder="GPS latitude">
+                    </div>
+
+                    <div class="col-md-6 mb-2">
+                        <label class="form-label">Longitude</label>
+                        <input type="number" step="any"
+                            class="form-control"
+                            id="longitude"
+                            placeholder="GPS longitude">
+                    </div>
+                </div>
+            </div>
+
+            <h5 class="section-title">
+                <i class="bi bi-camera"></i> Photo Evidence
+            </h5>
+
+            <div class="mb-3">
+                <label class="form-label">Take a Photo</label>
+                <input type="file" class="form-control"
+                    id="cameraPhoto"
+                    accept="image/*"
+                    capture="environment">
+                <small class="text-muted">
+                    On supported mobile devices, this can open the rear camera.
+                </small>
+            </div>
+
+            <div class="mb-3">
+                <label class="form-label">Or Upload from Gallery</label>
+                <input type="file" class="form-control"
+                    id="galleryPhoto"
+                    accept="image/jpeg,image/png,image/webp">
+                <small class="text-muted">
+                    JPG, PNG and WEBP formats. Maximum size: 5 MB.
+                </small>
+            </div>
+
+            <div id="photoMessage" class="small"></div>
+
+            <img id="photoPreview"
+                class="photo-preview"
+                alt="Selected complaint photo preview">
+
+            <h5 class="section-title">
+                <i class="bi bi-clipboard-check"></i> Complaint Details
+            </h5>
+
+            <div class="row">
+                <div class="col-md-6 mb-3">
+                    <label class="form-label">Priority *</label>
+                    <select class="form-select" id="priority" required>
+                        <option value="Low">Low</option>
+                        <option value="Medium" selected>Medium</option>
+                        <option value="High">High</option>
+                    </select>
+                </div>
+
+                <div class="col-md-6 mb-3">
+                    <label class="form-label">Department *</label>
+                    <select class="form-select" id="department" required disabled>
+                        <option value="">Loading departments...</option>
+                    </select>
+                    <div id="departmentMessage" class="small mt-1"></div>
+                </div>
+            </div>
+
+            <button type="submit" class="btn submit-btn w-100 mt-3" id="submitButton">
+                <i class="bi bi-send-fill"></i>
+                Submit Complaint
+            </button>
+
+        </form>
+
+        <div id="message" class="mt-3"></div>
+    </div>
+</div>
+
+<footer class="footer">
+    © 2026 Karnataka Infrastructure Monitor |
+    Building a Better and Well-Maintained Karnataka
+</footer>
+
+<script>
+const form = document.getElementById("issueForm");
+
+const cameraInput = document.getElementById("cameraPhoto");
+const galleryInput = document.getElementById("galleryPhoto");
+const photoPreview = document.getElementById("photoPreview");
+const photoMessage = document.getElementById("photoMessage");
+
+const departmentSelect = document.getElementById("department");
+const departmentMessage = document.getElementById("departmentMessage");
+const submitButton = document.getElementById("submitButton");
+
+let selectedPhoto = null;
+let previewUrl = null;
+let departmentsLoaded = false;
+
+// LOAD DEPARTMENTS FROM CENTRAL DATABASE
+async function loadDepartments() {
+    try {
+        const response = await fetch("/api/departments");
+
+        if (!response.ok) {
+            throw new Error("Unable to load departments.");
+        }
+
+        const departments = await response.json();
+
+        departmentSelect.innerHTML =
+            '<option value="">Select Department</option>';
+
+        departments.forEach(department => {
+            const option = document.createElement("option");
+
+            // Internal ID is submitted; only the name is displayed.
+            option.value = department.id;
+            option.textContent = department.name;
+
+            departmentSelect.appendChild(option);
+        });
+
+        if (departments.length === 0) {
+            throw new Error("No active departments are available.");
+        }
+
+        departmentsLoaded = true;
+        departmentSelect.disabled = false;
+        submitButton.disabled = false;
+
+        departmentMessage.textContent = "";
+
+    } catch (error) {
+        departmentsLoaded = false;
+        departmentSelect.innerHTML =
+            '<option value="">Departments could not be loaded</option>';
+
+        departmentSelect.disabled = true;
+        submitButton.disabled = true;
+
+        departmentMessage.textContent = error.message;
+        departmentMessage.className = "small text-danger";
+    }
+}
+
+loadDepartments();
+
+// ROLE-BASED NAVIGATION
+async function loadRoleNavigation() {
+    try {
+        const response = await fetch("/api/auth/me");
+
+        if (!response.ok) {
+            return;
+        }
+
+        const user = await response.json();
+
+        if (user.role === "ADMIN") {
+            document.getElementById("adminLink").style.display = "inline-block";
+        }
+
+        if (user.role === "SUPER_ADMIN") {
+            document.getElementById("superAdminLink").style.display = "inline-block";
+        }
+    } catch (error) {
+        console.error("Unable to load user role:", error);
+    }
+}
+
+loadRoleNavigation();
+
+// PHOTO SELECTION AND PREVIEW
+function handlePhotoSelection(file) {
+    photoMessage.textContent = "";
+
+    if (!file) {
+        return;
+    }
+
+    const allowedTypes = ["image/jpeg", "image/png", "image/webp"];
+
+    if (!allowedTypes.includes(file.type)) {
+        photoMessage.textContent = "Please select a JPG, PNG or WEBP image.";
+        photoMessage.className = "small text-danger";
+        return;
+    }
+
+    if (file.size > 5 * 1024 * 1024) {
+        photoMessage.textContent = "Photo must be smaller than 5 MB.";
+        photoMessage.className = "small text-danger";
+        return;
+    }
+
+    selectedPhoto = file;
+
+    if (previewUrl) {
+        URL.revokeObjectURL(previewUrl);
+    }
+
+    previewUrl = URL.createObjectURL(file);
+    photoPreview.src = previewUrl;
+    photoPreview.style.display = "block";
+
+    photoMessage.textContent = "Photo selected successfully.";
+    photoMessage.className = "small text-success";
+}
+
+cameraInput.addEventListener("change", function() {
+    galleryInput.value = "";
+    handlePhotoSelection(this.files[0]);
+});
+
+galleryInput.addEventListener("change", function() {
+    cameraInput.value = "";
+    handlePhotoSelection(this.files[0]);
+});
+
+// GPS AND ADDRESS DETECTION
+document.getElementById("gpsButton").addEventListener("click", function() {
+    const gpsMessage = document.getElementById("gpsMessage");
+    const gpsButton = this;
+
+    if (!navigator.geolocation) {
+        gpsMessage.textContent = "GPS is not supported by this browser.";
+        gpsMessage.className = "small text-danger";
+        return;
+    }
+
+    gpsButton.disabled = true;
+    gpsButton.innerHTML = '<i class="bi bi-hourglass-split"></i> Getting location...';
+    gpsMessage.textContent = "Please allow location access in your browser.";
+    gpsMessage.className = "small text-primary";
+
+    navigator.geolocation.getCurrentPosition(
+        async function(position) {
+            const latitude = position.coords.latitude;
+            const longitude = position.coords.longitude;
+
+            document.getElementById("latitude").value = latitude;
+            document.getElementById("longitude").value = longitude;
+
+            gpsMessage.textContent = "GPS captured. Finding your address...";
+            gpsMessage.className = "small text-primary";
+
+            try {
+                const url =
+                    "https://nominatim.openstreetmap.org/reverse" +
+                    "?format=jsonv2" +
+                    "&lat=" + encodeURIComponent(latitude) +
+                    "&lon=" + encodeURIComponent(longitude) +
+                    "&addressdetails=1";
+
+                const response = await fetch(url);
+
+                if (!response.ok) {
+                    throw new Error("Address lookup failed");
+                }
+
+                const data = await response.json();
+                const address = data.address || {};
+
+                let detectedDistrict =
+                    address.state_district || address.county || "";
+
+                const districtAliases = {
+                    "bangalore urban": "Bengaluru Urban",
+                    "bengaluru": "Bengaluru Urban",
+                    "bangalore rural": "Bengaluru Rural",
+                    "belgaum": "Belagavi",
+                    "bellary": "Ballari",
+                    "bijapur": "Vijayapura",
+                    "gulbarga": "Kalaburagi",
+                    "mysore": "Mysuru"
+                };
+
+                const districtSelect = document.getElementById("district");
+
+                if (detectedDistrict) {
+                    const normalizedDistrict = detectedDistrict.trim().toLowerCase();
+                    const finalDistrict =
+                        districtAliases[normalizedDistrict] || detectedDistrict;
+
+                    const options = Array.from(districtSelect.options);
+
+                    const match = options.find(option =>
+                        option.text.trim().toLowerCase() ===
+                        finalDistrict.trim().toLowerCase()
+                    );
+
+                    if (match) {
+                        districtSelect.value = match.value;
+                    }
+                }
+
+                const detectedCity =
+                    address.city ||
+                    address.town ||
+                    address.municipality ||
+                    address.village ||
+                    address.city_district ||
+                    "";
+
+                if (detectedCity) {
+                    document.getElementById("city").value = detectedCity;
+                }
+
+                const streetParts = [
+                    address.road,
+                    address.neighbourhood,
+                    address.suburb
+                ].filter(Boolean);
+
+                if (streetParts.length > 0) {
+                    document.getElementById("location").value =
+                        [...new Set(streetParts)].join(", ");
+                } else if (data.display_name) {
+                    document.getElementById("location").value = data.display_name;
+                }
+
+                gpsMessage.textContent =
+                    "Location detected! Please verify the district, city and address.";
+                gpsMessage.className = "small text-success";
+
+            } catch (error) {
+                gpsMessage.textContent =
+                    "GPS captured, but automatic address detection failed. Please enter your address manually.";
+                gpsMessage.className = "small text-warning";
+            }
+
+            gpsButton.disabled = false;
+            gpsButton.innerHTML =
+                '<i class="bi bi-crosshair"></i> Use My Current Location';
+        },
+
+        function(error) {
+            let errorText = "Unable to get your location.";
+
+            if (error.code === 1) {
+                errorText =
+                    "Location permission denied. Allow location access in browser settings.";
+            } else if (error.code === 2) {
+                errorText =
+                    "Your current location is unavailable. Try again.";
+            } else if (error.code === 3) {
+                errorText =
+                    "Location request timed out. Please try again.";
+            }
+
+            gpsMessage.textContent = errorText;
+            gpsMessage.className = "small text-danger";
+
+            gpsButton.disabled = false;
+            gpsButton.innerHTML =
+                '<i class="bi bi-crosshair"></i> Use My Current Location';
+        },
+
+        {
+            enableHighAccuracy: true,
+            timeout: 15000,
+            maximumAge: 0
+        }
+    );
+});
+
+// SUBMIT COMPLAINT WITH PHOTO AND GPS
+form.addEventListener("submit", async function(event) {
+    event.preventDefault();
+
+    const message = document.getElementById("message");
+    const button = submitButton;
+
+    if (!departmentsLoaded || !departmentSelect.value) {
+        message.innerHTML =
+            '<div class="alert alert-danger">Please select a valid department. Reload the page if departments are unavailable.</div>';
+        return;
+    }
+
+    const issue = {
+        category: document.getElementById("category").value,
+        description: document.getElementById("description").value,
+        state: "Karnataka",
+        district: document.getElementById("district").value,
+        city: document.getElementById("city").value,
+        location: document.getElementById("location").value,
+
+        latitude: document.getElementById("latitude").value
+            ? Number(document.getElementById("latitude").value)
+            : null,
+
+        longitude: document.getElementById("longitude").value
+            ? Number(document.getElementById("longitude").value)
+            : null,
+
+        priority: document.getElementById("priority").value,
+
+        // Send department ID instead of department name
+        departmentId: Number(departmentSelect.value)
+    };
+
+    const formData = new FormData();
+
+    formData.append(
+        "issue",
+        new Blob(
+            [JSON.stringify(issue)],
+            { type: "application/json" }
+        )
+    );
+
+    if (selectedPhoto) {
+        formData.append("photo", selectedPhoto);
+    }
+
+    button.disabled = true;
+    button.textContent = "Submitting...";
+    message.innerHTML = "";
+
+    try {
+        const response = await fetch("/api/issues", {
+            method: "POST",
+            body: formData
+        });
+
+        if (!response.ok) {
+            const errorText = await response.text();
+            throw new Error(errorText || "Could not submit complaint.");
+        }
+
+        const result = await response.json();
+
+        const success = document.createElement("div");
+        success.className = "alert alert-success";
+        success.textContent =
+            "Complaint submitted successfully! Your Complaint ID is " +
+            result.id;
+
+        message.appendChild(success);
+
+        form.reset();
+
+        selectedPhoto = null;
+        cameraInput.value = "";
+        galleryInput.value = "";
+
+        photoPreview.style.display = "none";
+        photoPreview.removeAttribute("src");
+
+        if (previewUrl) {
+            URL.revokeObjectURL(previewUrl);
+            previewUrl = null;
+        }
+
+        photoMessage.textContent = "";
+        document.getElementById("gpsMessage").textContent = "";
+
+    } catch (error) {
+        const failure = document.createElement("div");
+        failure.className = "alert alert-danger";
+        failure.textContent =
+            "Complaint submission failed. " + error.message;
+
+        message.appendChild(failure);
+
+    } finally {
+        button.disabled = false;
+        button.innerHTML =
+            '<i class="bi bi-send-fill"></i> Submit Complaint';
+    }
+});
+</script>
+
+</body>
+</html>

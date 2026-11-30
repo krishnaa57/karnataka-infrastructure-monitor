@@ -1,0 +1,560 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Karnataka Infrastructure Monitor</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet">
+
+    <style>
+        body {
+            font-family: "Segoe UI", Arial, sans-serif;
+            background: #f3f6fb;
+            color: #18365d;
+            margin: 0;
+        }
+
+        .navbar-custom {
+            background: #061e43;
+            padding: 16px 0;
+        }
+
+        .brand {
+            color: white;
+            font-size: 21px;
+            font-weight: 700;
+            text-decoration: none;
+        }
+
+        .brand:hover {
+            color: #dceaff;
+        }
+
+        .nav-link-custom {
+            color: white;
+            text-decoration: none;
+            font-weight: 600;
+            margin-left: 20px;
+        }
+
+        .nav-link-custom:hover {
+            color: #b9d7ff;
+        }
+
+        .hero {
+            background: linear-gradient(120deg, #061e43, #1763a5);
+            color: white;
+            padding: 95px 20px;
+            text-align: center;
+        }
+
+        .hero h1 {
+            font-size: clamp(32px, 5vw, 48px);
+            font-weight: 800;
+        }
+
+        .hero p {
+            max-width: 750px;
+            margin: 22px auto;
+            font-size: 18px;
+            color: #e1edff;
+            line-height: 1.7;
+        }
+
+        .hero-buttons {
+            margin-top: 30px;
+        }
+
+        .hero-buttons .btn {
+            padding: 12px 25px;
+            font-weight: 600;
+            border-radius: 7px;
+            margin: 6px;
+        }
+
+        .section-title {
+            color: #082b59;
+            font-weight: 800;
+        }
+
+        .feature-card {
+            background: white;
+            border: 1px solid #e1eaf5;
+            border-radius: 13px;
+            padding: 28px;
+            height: 100%;
+            box-shadow: 0 4px 15px rgba(20, 65, 120, .06);
+            transition: .2s;
+        }
+
+        .feature-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 22px rgba(20, 65, 120, .12);
+        }
+
+        .feature-icon {
+            font-size: 34px;
+            color: #1763a5;
+            margin-bottom: 15px;
+        }
+
+        .feature-card h4 {
+            font-weight: 700;
+            color: #082b59;
+        }
+
+        .feature-card p {
+            color: #66758a;
+            min-height: 70px;
+        }
+
+        .how-section {
+            background: white;
+            padding: 55px 20px;
+        }
+
+        .step-number {
+            width: 48px;
+            height: 48px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: #e5f0ff;
+            color: #0b4c8c;
+            border-radius: 50%;
+            font-size: 20px;
+            font-weight: 800;
+            margin: 0 auto 15px;
+        }
+
+        .step-card {
+            text-align: center;
+            padding: 20px;
+        }
+
+        .step-card h5 {
+            color: #082b59;
+            font-weight: 700;
+        }
+
+        .cta-section {
+            background: #e8f1fc;
+            padding: 55px 20px;
+            text-align: center;
+        }
+
+        .footer {
+            background: #061e43;
+            color: white;
+            text-align: center;
+            padding: 28px 15px;
+        }
+
+        .footer p {
+            color: #c9dcf5;
+            margin-bottom: 5px;
+        }
+
+        @media(max-width: 768px) {
+            .nav-link-custom {
+                margin-left: 0;
+                margin-right: 12px;
+            }
+
+            .hero {
+                padding: 65px 15px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<!-- NAVIGATION -->
+<nav class="navbar-custom">
+    <div class="container d-flex justify-content-between align-items-center flex-wrap gap-3">
+
+        <a href="/" class="brand">
+            <i class="bi bi-buildings-fill"></i>
+            Karnataka Infrastructure Monitor
+        </a>
+
+        <div class="d-flex align-items-center flex-wrap gap-3">
+
+            <a href="#services" class="nav-link-custom">Services</a>
+
+            <a href="/login.html" id="loginLink" class="btn btn-outline-light">
+                <i class="bi bi-box-arrow-in-right"></i> Login
+            </a>
+
+            <a href="/register-role.html" id="registerLink" class="btn btn-light">
+                Register
+            </a>
+
+            <a href="/dashboard.html" id="dashboardLink"
+               class="btn btn-light" style="display:none;">
+                My Dashboard
+            </a>
+
+            <a href="/logout" id="logoutLink"
+               class="btn btn-outline-light" style="display:none;">
+                Logout
+            </a>
+
+        </div>
+    </div>
+</nav>
+
+
+<!-- HERO SECTION -->
+<section class="hero">
+
+    <div class="container">
+
+        <h1>Karnataka Infrastructure Monitor</h1>
+
+        <h4 class="mt-3">
+            Building a Better and Well-Maintained Karnataka
+        </h4>
+
+        <p>
+            A digital platform connecting citizens and authorities
+            to report public infrastructure problems, monitor complaints
+            and improve the quality of public facilities across Karnataka.
+        </p>
+
+        <div class="hero-buttons">
+
+            <a href="/register-role.html" id="heroRegister"
+               class="btn btn-light btn-lg">
+                <i class="bi bi-person-plus"></i> Get Started
+            </a>
+
+            <a href="/login.html" id="heroLogin"
+               class="btn btn-outline-light btn-lg">
+                <i class="bi bi-box-arrow-in-right"></i> Login
+            </a>
+
+            <a href="/dashboard.html" id="heroDashboard"
+               class="btn btn-light btn-lg" style="display:none;">
+                <i class="bi bi-grid"></i> Go to Dashboard
+            </a>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- SERVICES SECTION -->
+<section class="container my-5" id="services">
+
+    <div class="text-center mb-5">
+
+        <h2 class="section-title">Our Services</h2>
+
+        <p class="text-muted">
+            Simple digital services for better public infrastructure management.
+        </p>
+
+    </div>
+
+    <div class="row g-4">
+
+        <div class="col-md-6 col-lg-4">
+            <div class="feature-card">
+                <div class="feature-icon">
+                    <i class="bi bi-exclamation-triangle-fill"></i>
+                </div>
+
+                <h4>Report an Issue</h4>
+
+                <p>
+                    Report damaged roads, broken streetlights,
+                    drainage problems and other public infrastructure issues.
+                </p>
+
+                <a href="/report.html" class="btn btn-primary">
+                    Report Now
+                </a>
+            </div>
+        </div>
+
+
+        <div class="col-md-6 col-lg-4">
+            <div class="feature-card">
+                <div class="feature-icon">
+                    <i class="bi bi-clipboard-check-fill"></i>
+                </div>
+
+                <h4>Track Complaints</h4>
+
+                <p>
+                    Follow the progress of reported complaints
+                    and check their latest status.
+                </p>
+
+                <a href="/issues.html" class="btn btn-primary">
+                    View Complaints
+                </a>
+            </div>
+        </div>
+
+
+        <div class="col-md-6 col-lg-4">
+            <div class="feature-card">
+                <div class="feature-icon">
+                    <i class="bi bi-speedometer2"></i>
+                </div>
+
+                <h4>Dashboard</h4>
+
+                <p>
+                    Access your dashboard to view relevant information
+                    and manage your activities.
+                </p>
+
+                <a href="/login.html" id="serviceDashboardLink"
+                   class="btn btn-primary">
+                    Login to Continue
+                </a>
+            </div>
+        </div>
+
+
+        <div class="col-md-6 col-lg-4 admin-only" style="display:none;">
+            <div class="feature-card">
+                <div class="feature-icon">
+                    <i class="bi bi-buildings-fill"></i>
+                </div>
+
+                <h4>Asset Management</h4>
+
+                <p>
+                    Register and monitor public infrastructure
+                    assets across Karnataka.
+                </p>
+
+                <a href="/assets.html" class="btn btn-primary">
+                    Manage Assets
+                </a>
+            </div>
+        </div>
+
+
+        <div class="col-md-6 col-lg-4 department-admin-only" style="display:none;">
+            <div class="feature-card">
+                <div class="feature-icon">
+                    <i class="bi bi-gear-fill"></i>
+                </div>
+
+                <h4>Department Admin</h4>
+
+                <p>
+                    Review complaints, assign priorities
+                    and update complaint statuses.
+                </p>
+
+                <a href="/admin.html" class="btn btn-primary">
+                    Open Admin Dashboard
+                </a>
+            </div>
+        </div>
+
+
+        <div class="col-md-6 col-lg-4 super-admin-only" style="display:none;">
+            <div class="feature-card">
+                <div class="feature-icon">
+                    <i class="bi bi-shield-lock-fill"></i>
+                </div>
+
+                <h4>Super Admin</h4>
+
+                <p>
+                    Manage department administrators,
+                    review approvals and monitor the system.
+                </p>
+
+                <a href="/super-admin.html" class="btn btn-primary">
+                    Open Super Admin Dashboard
+                </a>
+            </div>
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- HOW IT WORKS -->
+<section class="how-section">
+
+    <div class="container">
+
+        <h2 class="section-title text-center mb-5">
+            How It Works
+        </h2>
+
+        <div class="row g-4">
+
+            <div class="col-md-4">
+                <div class="step-card">
+                    <div class="step-number">1</div>
+                    <h5>Register and Report</h5>
+                    <p class="text-muted">
+                        Citizens register and submit public infrastructure complaints.
+                    </p>
+                </div>
+            </div>
+
+            <div class="col-md-4">
+                <div class="step-card">
+                    <div class="step-number">2</div>
+                    <h5>Authority Reviews</h5>
+                    <p class="text-muted">
+                        The concerned department reviews complaints
+                        and takes necessary action.
+                    </p>
+                </div>
+            </div>
+
+            <div class="col-md-4">
+                <div class="step-card">
+                    <div class="step-number">3</div>
+                    <h5>Track Resolution</h5>
+                    <p class="text-muted">
+                        Citizens can follow complaint progress
+                        until the issue is resolved.
+                    </p>
+                </div>
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- CALL TO ACTION -->
+<section class="cta-section">
+
+    <div class="container">
+
+        <h2 class="section-title">
+            Together, Let's Improve Karnataka
+        </h2>
+
+        <p class="text-muted mt-3">
+            Your report can help make public infrastructure safer,
+            better and more reliable.
+        </p>
+
+        <a href="/register-role.html" id="bottomRegister"
+           class="btn btn-primary btn-lg mt-3">
+            <i class="bi bi-person-plus"></i> Register Now
+        </a>
+
+    </div>
+
+</section>
+
+
+<!-- FOOTER -->
+<footer class="footer">
+
+    <h5 class="fw-bold">Karnataka Infrastructure Monitor</h5>
+
+    <p>Building a Better and Well-Maintained Karnataka</p>
+
+    <small>
+        Community Project | 2026–27
+    </small>
+
+</footer>
+
+
+<!-- ROLE-BASED NAVIGATION -->
+<script>
+
+async function checkLoginStatus() {
+
+    try {
+
+        const response = await fetch("/api/auth/me", {
+            credentials: "same-origin"
+        });
+
+        if (!response.ok) {
+            return;
+        }
+
+        const user = await response.json();
+
+        document.getElementById("loginLink").style.display = "none";
+        document.getElementById("registerLink").style.display = "none";
+        document.getElementById("heroRegister").style.display = "none";
+        document.getElementById("heroLogin").style.display = "none";
+        document.getElementById("bottomRegister").style.display = "none";
+
+        document.getElementById("dashboardLink").style.display = "inline-block";
+        document.getElementById("logoutLink").style.display = "inline-block";
+        document.getElementById("heroDashboard").style.display = "inline-block";
+
+        const dashboardLink = document.getElementById("serviceDashboardLink");
+
+        if (user.role === "CITIZEN") {
+
+            dashboardLink.href = "/dashboard.html";
+            dashboardLink.textContent = "Open Dashboard";
+
+            document.getElementById("dashboardLink").href = "/dashboard.html";
+            document.getElementById("heroDashboard").href = "/dashboard.html";
+
+        }
+
+        if (user.role === "ADMIN") {
+
+            dashboardLink.href = "/admin.html";
+            dashboardLink.textContent = "Open Admin Dashboard";
+
+            document.querySelectorAll(".admin-only, .department-admin-only")
+                .forEach(element => element.style.display = "block");
+
+            document.getElementById("dashboardLink").href = "/admin.html";
+            document.getElementById("heroDashboard").href = "/admin.html";
+
+        }
+
+        if (user.role === "SUPER_ADMIN") {
+
+            dashboardLink.href = "/super-admin.html";
+            dashboardLink.textContent = "Open Super Admin Dashboard";
+
+            document.querySelectorAll(".admin-only, .super-admin-only")
+                .forEach(element => element.style.display = "block");
+
+            document.getElementById("dashboardLink").href = "/super-admin.html";
+            document.getElementById("heroDashboard").href = "/super-admin.html";
+
+        }
+
+    } catch (error) {
+
+        console.error("Unable to check login status:", error);
+
+    }
+
+}
+
+checkLoginStatus();
+
+</script>
+
+</body>
+</html>

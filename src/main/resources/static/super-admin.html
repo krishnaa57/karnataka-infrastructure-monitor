@@ -1,0 +1,644 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Super Admin Dashboard | Karnataka Infrastructure Monitor</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <style>
+        body {
+            background: #f4f6f9;
+        }
+
+        .stat-card, .section-card {
+            border: none;
+            border-radius: 12px;
+        }
+
+        .stat-number {
+            font-size: 30px;
+            font-weight: bold;
+        }
+
+        .table td {
+            vertical-align: middle;
+        }
+
+        .complaint-photo {
+            width: 85px;
+            height: 65px;
+            object-fit: cover;
+            border-radius: 6px;
+            border: 1px solid #ddd;
+            cursor: pointer;
+        }
+
+        .photo-link {
+            display: inline-block;
+        }
+
+        .photo-unavailable {
+            color: #dc3545;
+            font-size: 12px;
+        }
+    </style>
+</head>
+
+<body>
+
+<nav class="navbar navbar-dark bg-primary px-4">
+    <span class="navbar-brand">Karnataka Infrastructure Monitor</span>
+
+    <form action="/logout" method="post">
+        <button class="btn btn-light btn-sm" type="submit">Logout</button>
+    </form>
+</nav>
+
+<div class="container py-5">
+
+    <div class="d-flex justify-content-between align-items-center flex-wrap gap-2">
+        <div>
+            <h2>Super Admin Dashboard</h2>
+            <p class="text-muted">
+                Manage administrators, complaints and system records.
+            </p>
+        </div>
+
+        <button class="btn btn-primary" onclick="refreshDashboard()">
+            Refresh Dashboard
+        </button>
+    </div>
+
+    <div id="message" class="mt-3"></div>
+
+    <!-- Statistics -->
+    <div class="row g-3 mt-2">
+
+        <div class="col-md-3">
+            <div class="card stat-card shadow-sm">
+                <div class="card-body">
+                    <p class="text-muted mb-1">Total Administrators</p>
+                    <div class="stat-number" id="totalAdmins">0</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-3">
+            <div class="card stat-card shadow-sm">
+                <div class="card-body">
+                    <p class="text-muted mb-1">Approved Administrators</p>
+                    <div class="stat-number text-success" id="approvedAdmins">0</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-3">
+            <div class="card stat-card shadow-sm">
+                <div class="card-body">
+                    <p class="text-muted mb-1">Pending Administrators</p>
+                    <div class="stat-number text-warning" id="pendingAdmins">0</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-3">
+            <div class="card stat-card shadow-sm">
+                <div class="card-body">
+                    <p class="text-muted mb-1">Complaints Resolved</p>
+                    <div class="stat-number text-primary" id="totalResolved">0</div>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- Pending Admin Approvals -->
+    <div class="card section-card shadow-sm mt-4">
+        <div class="card-body">
+
+            <h5 class="mb-3">Pending Admin Approvals</h5>
+
+            <div class="table-responsive">
+                <table class="table table-bordered table-hover">
+                    <thead class="table-primary">
+                        <tr>
+                            <th>Name</th>
+                            <th>Email</th>
+                            <th>Mobile</th>
+                            <th>Department</th>
+                            <th>District</th>
+                            <th>Action</th>
+                        </tr>
+                    </thead>
+                    <tbody id="pendingTable">
+                        <tr>
+                            <td colspan="6" class="text-center">Loading...</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+        </div>
+    </div>
+
+    <!-- Administrator Management -->
+    <div class="card section-card shadow-sm mt-4">
+        <div class="card-body">
+
+            <h5 class="mb-3">Administrator Management and Performance</h5>
+
+            <div class="table-responsive">
+                <table class="table table-bordered table-hover">
+                    <thead class="table-primary">
+                        <tr>
+                            <th>Name</th>
+                            <th>Email</th>
+                            <th>Mobile</th>
+                            <th>Department</th>
+                            <th>District</th>
+                            <th>Status</th>
+                            <th>Resolved</th>
+                            <th>Action</th>
+                        </tr>
+                    </thead>
+                    <tbody id="performanceTable">
+                        <tr>
+                            <td colspan="8" class="text-center">Loading...</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+        </div>
+    </div>
+
+    <!-- Complaint History Management -->
+    <div class="card section-card shadow-sm mt-4">
+        <div class="card-body">
+
+            <div class="d-flex justify-content-between align-items-center flex-wrap gap-2 mb-3">
+                <div>
+                    <h5 class="mb-1">Complaint History Management</h5>
+                    <p class="text-muted mb-0">
+                        View and manage complaints submitted across Karnataka.
+                    </p>
+                </div>
+
+                <button class="btn btn-danger" onclick="deleteAllComplaints()">
+                    Delete All History
+                </button>
+            </div>
+
+            <div class="table-responsive">
+                <table class="table table-bordered table-hover">
+                    <thead class="table-primary">
+                        <tr>
+                            <th>ID</th>
+                            <th>Category</th>
+                            <th>Description</th>
+                            <th>Photo</th>
+                            <th>Department</th>
+                            <th>District</th>
+                            <th>City</th>
+                            <th>Status</th>
+                            <th>Assignment</th>
+                            <th>Action</th>
+                        </tr>
+                    </thead>
+                    <tbody id="complaintTable">
+                        <tr>
+                            <td colspan="10" class="text-center">Loading...</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+        </div>
+    </div>
+
+</div>
+
+<script>
+
+    function showMessage(message, type = "success") {
+        const box = document.getElementById("message");
+        box.textContent = message;
+        box.className = "alert alert-" + type + " mt-3";
+    }
+
+    function createCell(row, value) {
+        const cell = document.createElement("td");
+        cell.textContent = value ?? "-";
+        row.appendChild(cell);
+        return cell;
+    }
+
+    async function loadPendingAdmins() {
+
+        const table = document.getElementById("pendingTable");
+
+        try {
+            const response = await fetch("/api/super-admin/pending-admins");
+
+            if (!response.ok) {
+                throw new Error("Unable to load pending administrators.");
+            }
+
+            const admins = await response.json();
+            table.innerHTML = "";
+
+            if (admins.length === 0) {
+                table.innerHTML = `
+                    <tr>
+                        <td colspan="6" class="text-center text-muted">
+                            No pending admin registrations.
+                        </td>
+                    </tr>`;
+                return;
+            }
+
+            admins.forEach(admin => {
+
+                const row = document.createElement("tr");
+
+                createCell(row, admin.fullName);
+                createCell(row, admin.email);
+                createCell(row, admin.mobileNumber);
+                createCell(row, admin.department);
+                createCell(row, admin.district);
+
+                const actionCell = document.createElement("td");
+                const button = document.createElement("button");
+
+                button.className = "btn btn-success btn-sm";
+                button.textContent = "Approve";
+                button.addEventListener("click", () => approveAdmin(admin.id));
+
+                actionCell.appendChild(button);
+                row.appendChild(actionCell);
+                table.appendChild(row);
+            });
+
+        } catch (error) {
+            table.innerHTML = "";
+            const row = document.createElement("tr");
+            createCell(row, error.message).colSpan = 6;
+            table.appendChild(row);
+        }
+    }
+
+    async function loadAdminPerformance() {
+
+        const table = document.getElementById("performanceTable");
+
+        try {
+            const response = await fetch("/api/super-admin/all-admins");
+
+            if (!response.ok) {
+                throw new Error("Unable to load administrator performance.");
+            }
+
+            const admins = await response.json();
+
+            table.innerHTML = "";
+
+            let approvedCount = 0;
+            let pendingCount = 0;
+            let resolvedTotal = 0;
+
+            document.getElementById("totalAdmins").textContent = admins.length;
+
+            if (admins.length === 0) {
+                table.innerHTML = `
+                    <tr>
+                        <td colspan="8" class="text-center text-muted">
+                            No administrators registered yet.
+                        </td>
+                    </tr>`;
+            }
+
+            admins.forEach(admin => {
+
+                if (admin.accountStatus === "Approved") {
+                    approvedCount++;
+                } else {
+                    pendingCount++;
+                }
+
+                resolvedTotal += admin.resolvedComplaints || 0;
+
+                const row = document.createElement("tr");
+
+                createCell(row, admin.fullName);
+                createCell(row, admin.email);
+                createCell(row, admin.mobileNumber);
+                createCell(row, admin.department);
+                createCell(row, admin.district);
+
+                const statusCell = document.createElement("td");
+                const badge = document.createElement("span");
+
+                badge.className = admin.accountStatus === "Approved"
+                    ? "badge bg-success"
+                    : "badge bg-warning text-dark";
+
+                badge.textContent = admin.accountStatus;
+                statusCell.appendChild(badge);
+                row.appendChild(statusCell);
+
+                createCell(row, admin.resolvedComplaints);
+
+                const actionCell = document.createElement("td");
+                const deleteButton = document.createElement("button");
+
+                deleteButton.className = "btn btn-danger btn-sm";
+                deleteButton.textContent = "Delete";
+                deleteButton.addEventListener("click", () => deleteAdmin(admin.id));
+
+                actionCell.appendChild(deleteButton);
+                row.appendChild(actionCell);
+
+                table.appendChild(row);
+            });
+
+            document.getElementById("approvedAdmins").textContent = approvedCount;
+            document.getElementById("pendingAdmins").textContent = pendingCount;
+            document.getElementById("totalResolved").textContent = resolvedTotal;
+
+        } catch (error) {
+            table.innerHTML = "";
+            const row = document.createElement("tr");
+            createCell(row, error.message).colSpan = 8;
+            table.appendChild(row);
+        }
+    }
+
+    // Display complaint photo
+    function createPhotoCell(row, photoPath) {
+
+        const cell = document.createElement("td");
+
+        if (!photoPath) {
+            cell.textContent = "No photo";
+            cell.className = "text-muted";
+            row.appendChild(cell);
+            return;
+        }
+
+        const image = document.createElement("img");
+
+        image.src = photoPath;
+        image.alt = "Complaint photo";
+        image.className = "complaint-photo";
+        image.loading = "lazy";
+
+        const link = document.createElement("a");
+        link.href = photoPath;
+        link.target = "_blank";
+        link.rel = "noopener noreferrer";
+        link.className = "photo-link";
+
+        image.onerror = function () {
+            cell.innerHTML = "";
+            const unavailable = document.createElement("span");
+            unavailable.className = "photo-unavailable";
+            unavailable.textContent = "Photo unavailable";
+            cell.appendChild(unavailable);
+        };
+
+        link.appendChild(image);
+        cell.appendChild(link);
+        row.appendChild(cell);
+    }
+
+    // Load complaints and their assignment statuses
+    async function loadComplaints() {
+
+        const table = document.getElementById("complaintTable");
+
+        try {
+            const [complaintsResponse, assignmentResponse] =
+                await Promise.all([
+                    fetch("/api/issues"),
+                    fetch("/api/super-admin/complaint-assignment-status")
+                ]);
+
+            if (!complaintsResponse.ok) {
+                throw new Error("Unable to load complaint history.");
+            }
+
+            if (!assignmentResponse.ok) {
+                throw new Error("Unable to load complaint assignment status.");
+            }
+
+            const complaints = await complaintsResponse.json();
+            const assignments = await assignmentResponse.json();
+
+            const assignmentMap = new Map();
+
+            assignments.forEach(item => {
+                assignmentMap.set(item.complaintId, item.assignmentStatus);
+            });
+
+            table.innerHTML = "";
+
+            if (complaints.length === 0) {
+                table.innerHTML = `
+                    <tr>
+                        <td colspan="10" class="text-center text-muted">
+                            No complaint records found.
+                        </td>
+                    </tr>`;
+                return;
+            }
+
+            complaints.forEach(issue => {
+
+                const row = document.createElement("tr");
+
+                createCell(row, issue.id);
+                createCell(row, issue.category);
+                createCell(row, issue.description);
+
+                // Photo column
+                createPhotoCell(row, issue.photoPath);
+
+                createCell(row, issue.department);
+                createCell(row, issue.district);
+                createCell(row, issue.city);
+                createCell(row, issue.status);
+
+                // Assignment status
+                const assignmentCell = document.createElement("td");
+                const assignmentBadge = document.createElement("span");
+
+                const assignmentStatus =
+                    assignmentMap.get(issue.id) || "Unassigned";
+
+                assignmentBadge.className =
+                    assignmentStatus === "Assigned"
+                        ? "badge bg-success"
+                        : "badge bg-danger";
+
+                assignmentBadge.textContent = assignmentStatus;
+
+                assignmentCell.appendChild(assignmentBadge);
+                row.appendChild(assignmentCell);
+
+                // Delete button
+                const actionCell = document.createElement("td");
+                const button = document.createElement("button");
+
+                button.className = "btn btn-danger btn-sm";
+                button.textContent = "Delete";
+                button.addEventListener("click", () => deleteComplaint(issue.id));
+
+                actionCell.appendChild(button);
+                row.appendChild(actionCell);
+
+                table.appendChild(row);
+            });
+
+        } catch (error) {
+            table.innerHTML = "";
+            const row = document.createElement("tr");
+            createCell(row, error.message).colSpan = 10;
+            table.appendChild(row);
+        }
+    }
+
+    async function approveAdmin(id) {
+
+        if (!confirm("Are you sure you want to approve this administrator?")) {
+            return;
+        }
+
+        try {
+            const response = await fetch(
+                `/api/super-admin/admins/${id}/approve`,
+                { method: "PUT" }
+            );
+
+            const result = await response.json();
+
+            if (!response.ok) {
+                throw new Error(result.message || "Approval failed.");
+            }
+
+            showMessage(result.message);
+            refreshDashboard();
+
+        } catch (error) {
+            showMessage(error.message, "danger");
+        }
+    }
+
+    async function deleteAdmin(id) {
+
+        if (!confirm(
+            "Are you sure you want to permanently delete this administrator? Their account will be removed."
+        )) {
+            return;
+        }
+
+        try {
+            const response = await fetch(
+                `/api/super-admin/admins/${id}`,
+                { method: "DELETE" }
+            );
+
+            const result = await response.json();
+
+            if (!response.ok) {
+                throw new Error(result.message || "Unable to delete administrator.");
+            }
+
+            showMessage(result.message);
+            refreshDashboard();
+
+        } catch (error) {
+            showMessage(error.message, "danger");
+        }
+    }
+
+    async function deleteComplaint(id) {
+
+        if (!confirm(
+            "Are you sure you want to permanently delete this complaint and its uploaded photo?"
+        )) {
+            return;
+        }
+
+        try {
+            const response = await fetch(
+                `/api/super-admin/issues/${id}`,
+                { method: "DELETE" }
+            );
+
+            const result = await response.text();
+
+            if (!response.ok) {
+                throw new Error(result || "Unable to delete complaint.");
+            }
+
+            showMessage(result);
+            refreshDashboard();
+
+        } catch (error) {
+            showMessage(error.message, "danger");
+        }
+    }
+
+    async function deleteAllComplaints() {
+
+        const confirmed = confirm(
+            "WARNING: This will permanently delete ALL complaint records and their uploaded photos. This action cannot be undone. Continue?"
+        );
+
+        if (!confirmed) {
+            return;
+        }
+
+        const secondConfirmation = confirm(
+            "Please confirm again: Delete the entire complaint history?"
+        );
+
+        if (!secondConfirmation) {
+            return;
+        }
+
+        try {
+            const response = await fetch(
+                "/api/super-admin/issues",
+                { method: "DELETE" }
+            );
+
+            const result = await response.text();
+
+            if (!response.ok) {
+                throw new Error(result || "Unable to clear complaint history.");
+            }
+
+            showMessage(result);
+            refreshDashboard();
+
+        } catch (error) {
+            showMessage(error.message, "danger");
+        }
+    }
+
+    function refreshDashboard() {
+        loadPendingAdmins();
+        loadAdminPerformance();
+        loadComplaints();
+    }
+
+    refreshDashboard();
+
+</script>
+
+</body>
+</html>

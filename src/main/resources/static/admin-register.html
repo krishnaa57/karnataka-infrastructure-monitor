@@ -1,0 +1,257 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Department Admin Registration | Karnataka Infrastructure Monitor</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <style>
+        body {
+            min-height: 100vh;
+            background: linear-gradient(135deg, #e8f0ff, #f5f7fa);
+            font-family: Arial, sans-serif;
+            padding: 35px 12px;
+        }
+
+        .register-card {
+            max-width: 600px;
+            margin: auto;
+            background: white;
+            padding: 35px;
+            border-radius: 16px;
+            box-shadow: 0 8px 30px rgba(0,0,0,0.08);
+        }
+
+        .brand {
+            color: #174ea6;
+            font-weight: bold;
+        }
+
+        .btn-register {
+            background: #174ea6;
+            color: white;
+        }
+
+        .btn-register:hover {
+            background: #103b80;
+            color: white;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="register-card">
+
+    <div class="text-center mb-4">
+        <h3 class="brand">Karnataka Infrastructure Monitor</h3>
+        <p class="text-muted">Department Admin Registration</p>
+        <h4>Register Your Department</h4>
+        <p class="text-secondary">Create an administrator account</p>
+    </div>
+
+    <div id="message" class="alert d-none"></div>
+
+    <form id="adminForm">
+
+        <div class="mb-3">
+            <label class="form-label">Full Name</label>
+            <input type="text" id="fullName" class="form-control" required>
+        </div>
+
+        <div class="mb-3">
+            <label class="form-label">Email Address</label>
+            <input type="email" id="email" class="form-control" required>
+        </div>
+
+        <div class="mb-3">
+            <label class="form-label">Mobile Number</label>
+            <input type="tel" id="mobileNumber" class="form-control"
+                   pattern="[6-9][0-9]{9}" maxlength="10"
+                   placeholder="10-digit mobile number" required>
+        </div>
+
+        <div class="mb-3">
+            <label class="form-label">Department</label>
+            <select id="department" class="form-select" required>
+                <option value="">Loading departments...</option>
+            </select>
+        </div>
+
+        <div class="mb-3">
+            <label class="form-label">District</label>
+            <select id="district" class="form-select" required>
+                <option value="">Select District</option>
+            </select>
+        </div>
+
+        <div class="mb-3">
+            <label class="form-label">Password</label>
+            <input type="password" id="password" class="form-control"
+                   minlength="8" required>
+        </div>
+
+        <div class="mb-3">
+            <label class="form-label">Confirm Password</label>
+            <input type="password" id="confirmPassword"
+                   class="form-control" required>
+        </div>
+
+        <button type="submit" id="submitButton"
+                class="btn btn-register w-100 py-2">
+            Submit Registration
+        </button>
+
+    </form>
+
+    <div class="text-center mt-4">
+        <p>Already registered? <a href="/login.html">Login here</a></p>
+    </div>
+
+    <div class="alert alert-warning mt-3 mb-0">
+        <strong>Note:</strong> Your account will remain pending until the
+        Super Admin approves your registration.
+    </div>
+
+</div>
+
+<script>
+    const districts = [
+        "Bagalkot", "Ballari", "Belagavi", "Bengaluru Rural",
+        "Bengaluru Urban", "Bidar", "Chamarajanagar", "Chikkaballapur",
+        "Chikkamagaluru", "Chitradurga", "Dakshina Kannada",
+        "Davanagere", "Dharwad", "Gadag", "Hassan", "Haveri",
+        "Kalaburagi", "Kodagu", "Kolar", "Koppal", "Mandya",
+        "Mysuru", "Raichur", "Ramanagara", "Shivamogga",
+        "Tumakuru", "Udupi", "Uttara Kannada", "Vijayanagara",
+        "Vijayapura", "Yadgir"
+    ];
+
+    const districtSelect = document.getElementById("district");
+    const departmentSelect = document.getElementById("department");
+    const message = document.getElementById("message");
+    const submitButton = document.getElementById("submitButton");
+
+    // Load Karnataka districts
+    districts.forEach(district => {
+        const option = document.createElement("option");
+        option.value = district;
+        option.textContent = district;
+        districtSelect.appendChild(option);
+    });
+
+    // Load departments from the central database
+    async function loadDepartments() {
+        try {
+            const response = await fetch("/api/departments");
+
+            if (!response.ok) {
+                throw new Error("Unable to load departments.");
+            }
+
+            const departments = await response.json();
+
+            departmentSelect.innerHTML =
+                '<option value="">Select Department</option>';
+
+            departments.forEach(department => {
+                const option = document.createElement("option");
+
+                // Internal ID is used as the option value.
+                // Only the department name is displayed.
+                option.value = department.id;
+                option.textContent = department.name;
+
+                departmentSelect.appendChild(option);
+            });
+
+            if (departments.length === 0) {
+                throw new Error("No active departments are available.");
+            }
+
+            departmentSelect.disabled = false;
+            submitButton.disabled = false;
+
+        } catch (error) {
+            departmentSelect.innerHTML =
+                '<option value="">Departments could not be loaded</option>';
+
+            departmentSelect.disabled = true;
+            submitButton.disabled = true;
+
+            message.className = "alert alert-danger";
+            message.textContent = error.message;
+        }
+    }
+
+    // Load departments when the page opens
+    loadDepartments();
+
+    // Admin registration
+    document.getElementById("adminForm").addEventListener("submit", async function(event) {
+        event.preventDefault();
+
+        const data = {
+            fullName: document.getElementById("fullName").value.trim(),
+            email: document.getElementById("email").value.trim(),
+            mobileNumber: document.getElementById("mobileNumber").value.trim(),
+
+            // Send department ID instead of department name
+            departmentId: Number(departmentSelect.value),
+
+            district: districtSelect.value,
+            password: document.getElementById("password").value,
+            confirmPassword: document.getElementById("confirmPassword").value
+        };
+
+        if (!data.departmentId) {
+            message.className = "alert alert-danger";
+            message.textContent = "Please select a department.";
+            return;
+        }
+
+        if (data.password !== data.confirmPassword) {
+            message.className = "alert alert-danger";
+            message.textContent = "Passwords do not match.";
+            return;
+        }
+
+        try {
+            submitButton.disabled = true;
+            submitButton.textContent = "Submitting...";
+
+            const response = await fetch("/api/auth/register/admin", {
+                method: "POST",
+                headers: {
+                    "Content-Type": "application/json"
+                },
+                body: JSON.stringify(data)
+            });
+
+            const result = await response.json();
+
+            if (!response.ok) {
+                throw new Error(result.message || "Registration failed.");
+            }
+
+            message.className = "alert alert-success";
+            message.textContent = result.message;
+
+            document.getElementById("adminForm").reset();
+
+        } catch (error) {
+            message.className = "alert alert-danger";
+            message.textContent = error.message;
+
+        } finally {
+            submitButton.disabled = false;
+            submitButton.textContent = "Submit Registration";
+        }
+    });
+</script>
+
+</body>
+</html>

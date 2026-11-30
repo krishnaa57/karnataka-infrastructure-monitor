@@ -1,0 +1,690 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Karnataka Infrastructure Monitor | Dashboard</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet">
+
+    <style>
+        :root {
+            --navy: #082b59;
+            --blue: #1455a3;
+            --light: #f2f6fc;
+            --text: #18365d;
+        }
+
+        * { box-sizing: border-box; }
+
+        body {
+            margin: 0;
+            background: var(--light);
+            font-family: "Segoe UI", Arial, sans-serif;
+            color: var(--text);
+        }
+
+        .top-header {
+            background: linear-gradient(110deg, #061e43, #104d91);
+            color: white;
+            padding: 17px 4%;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 20px;
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+        }
+
+        .brand-icon {
+            font-size: 38px;
+            color: white;
+        }
+
+        .brand h1 {
+            font-size: 23px;
+            font-weight: 700;
+            margin: 0;
+        }
+
+        .brand p {
+            font-size: 13px;
+            margin: 3px 0 0;
+            color: #d6e7ff;
+        }
+
+        .header-right {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            font-size: 14px;
+        }
+
+        .navbar-custom {
+            background: white;
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 12px;
+            padding: 13px 3%;
+            box-shadow: 0 3px 12px rgba(0,0,0,.08);
+        }
+
+        .navbar-custom a {
+            text-decoration: none;
+            color: var(--navy);
+            font-weight: 600;
+            padding: 10px 20px;
+            border-radius: 25px;
+            transition: .2s;
+        }
+
+        .navbar-custom a:hover,
+        .navbar-custom a.active {
+            background: var(--navy);
+            color: white;
+        }
+
+        .hero {
+            min-height: 190px;
+            padding: 45px 6%;
+            color: white;
+            background:
+                linear-gradient(90deg, rgba(4,29,68,.96), rgba(8,54,105,.72)),
+                url("https://images.unsplash.com/photo-1519501025264-65ba15a82390?auto=format&fit=crop&w=1800&q=85");
+            background-size: cover;
+            background-position: center;
+            display: flex;
+            align-items: center;
+        }
+
+        .hero h2 {
+            font-size: clamp(28px, 4vw, 40px);
+            font-weight: 750;
+            margin-bottom: 8px;
+        }
+
+        .hero p {
+            font-size: 17px;
+            margin: 0;
+            color: #e2edff;
+        }
+
+        .main-content {
+            padding: 28px 4%;
+        }
+
+        .section-heading {
+            font-size: 23px;
+            font-weight: 700;
+            color: var(--navy);
+            margin-bottom: 18px;
+        }
+
+        .stat-card {
+            background: white;
+            border: 1px solid #dce7f7;
+            border-radius: 17px;
+            padding: 22px;
+            min-height: 130px;
+            display: flex;
+            align-items: center;
+            gap: 17px;
+            box-shadow: 0 5px 16px rgba(20,65,120,.07);
+            transition: .2s;
+        }
+
+        .stat-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 9px 22px rgba(20,65,120,.13);
+        }
+
+        .stat-icon {
+            width: 68px;
+            height: 68px;
+            border-radius: 50%;
+            display: grid;
+            place-items: center;
+            color: white;
+            font-size: 29px;
+            flex-shrink: 0;
+        }
+
+        .stat-card h3 {
+            font-size: 30px;
+            font-weight: 750;
+            margin: 0;
+            color: var(--navy);
+        }
+
+        .stat-card p {
+            margin: 4px 0 0;
+            font-weight: 600;
+            color: #536982;
+            font-size: 14px;
+        }
+
+        .blue { background: linear-gradient(135deg,#2584f4,#0750b3); }
+        .green { background: linear-gradient(135deg,#25b96b,#087d45); }
+        .orange { background: linear-gradient(135deg,#ffb52e,#e78600); }
+        .purple { background: linear-gradient(135deg,#9670f7,#6034c4); }
+
+        .content-panel {
+            background: white;
+            border-radius: 17px;
+            padding: 22px;
+            margin-top: 28px;
+            box-shadow: 0 5px 18px rgba(20,65,120,.07);
+            border: 1px solid #e0e9f6;
+        }
+
+        .panel-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 18px;
+        }
+
+        .panel-header h3 {
+            color: var(--navy);
+            font-size: 22px;
+            font-weight: 700;
+            margin: 0;
+        }
+
+        .primary-btn {
+            background: var(--navy);
+            color: white;
+            border: none;
+            padding: 10px 18px;
+            border-radius: 25px;
+            text-decoration: none;
+            font-size: 14px;
+            font-weight: 600;
+        }
+
+        .primary-btn:hover {
+            background: #1455a3;
+            color: white;
+        }
+
+        .table-responsive {
+            border-radius: 10px;
+            border: 1px solid #e0e8f4;
+        }
+
+        .table {
+            margin: 0;
+            vertical-align: middle;
+        }
+
+        .table thead th {
+            background: #0b376e;
+            color: white;
+            padding: 14px;
+            white-space: nowrap;
+            font-size: 14px;
+        }
+
+        .table tbody td {
+            padding: 13px;
+            color: #304a68;
+            font-size: 14px;
+        }
+
+        .table tbody tr:hover {
+            background: #f2f7ff;
+        }
+
+        .status {
+            display: inline-block;
+            border-radius: 20px;
+            padding: 5px 12px;
+            font-size: 12px;
+            font-weight: 700;
+            white-space: nowrap;
+        }
+
+        .reported { background: #ffe1e1; color: #b42318; }
+        .under-review { background: #fff0cc; color: #a65a00; }
+        .in-progress { background: #dceaff; color: #0751ad; }
+        .resolved { background: #d9f5e4; color: #08783e; }
+
+        .priority {
+            font-weight: 700;
+        }
+
+        .quick-card {
+            min-height: 130px;
+            border-radius: 17px;
+            padding: 25px;
+            color: white;
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            text-decoration: none;
+            box-shadow: 0 6px 17px rgba(0,0,0,.12);
+            transition: .2s;
+        }
+
+        .quick-card:hover {
+            transform: translateY(-4px);
+            color: white;
+        }
+
+        .quick-card i {
+            font-size: 43px;
+        }
+
+        .quick-card h4 {
+            font-size: 20px;
+            font-weight: 700;
+            margin-bottom: 5px;
+        }
+
+        .quick-card p {
+            margin: 0;
+            font-size: 14px;
+        }
+
+        .quick-blue {
+            background: linear-gradient(110deg,#07346d,#1768b8);
+        }
+
+        .quick-purple {
+            background: linear-gradient(110deg,#4722a0,#7847dc);
+        }
+
+        .footer {
+            background: #061f45;
+            color: white;
+            padding: 23px 4%;
+            margin-top: 35px;
+            display: flex;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 12px;
+            font-size: 13px;
+        }
+
+        #loadingMessage {
+            padding: 25px;
+            text-align: center;
+            color: #60758d;
+        }
+
+        @media(max-width: 768px) {
+            .top-header {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+
+            .header-right {
+                flex-wrap: wrap;
+            }
+
+            .hero {
+                padding: 35px 6%;
+            }
+
+            .panel-header {
+                align-items: flex-start;
+                flex-direction: column;
+            }
+
+            .main-content {
+                padding: 22px 4%;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<header class="top-header">
+    <div class="brand">
+        <i class="bi bi-buildings-fill brand-icon"></i>
+        <div>
+            <h1>Karnataka Infrastructure Monitor</h1>
+            <p>Building a Better and Well-Maintained Karnataka</p>
+        </div>
+    </div>
+
+    <div class="header-right">
+        <span>
+            <i class="bi bi-calendar3"></i>
+            <span id="todayDate"></span>
+        </span>
+        <span>
+            <i class="bi bi-person-circle"></i>
+            <span id="loggedInName">Loading user...</span>
+        </span>
+    </div>
+</header>
+
+<nav class="navbar-custom">
+    <a href="/index.html">
+        <i class="bi bi-house"></i> Home
+    </a>
+
+    <a href="/dashboard.html" class="active">
+        <i class="bi bi-grid"></i> Dashboard
+    </a>
+
+    <a href="/report.html">
+        <i class="bi bi-exclamation-circle"></i> Report Issue
+    </a>
+
+    <a href="/issues.html">
+        <i class="bi bi-clipboard-check"></i> Complaints
+    </a>
+
+    <a href="/assets.html" id="assetsNavLink" style="display:none;">
+        <i class="bi bi-buildings"></i> Assets
+    </a>
+
+    <a href="/admin.html" id="adminLink" style="display:none;">
+        <i class="bi bi-gear"></i> Admin
+    </a>
+
+    <a href="/super-admin.html" id="superAdminLink" style="display:none;">
+        <i class="bi bi-shield-lock"></i> Super Admin
+    </a>
+</nav>
+
+<section class="hero">
+    <div>
+        <h2>Welcome to Karnataka Infrastructure Monitor</h2>
+        <p>Monitor, manage and improve public infrastructure across Karnataka.</p>
+    </div>
+</section>
+
+<main class="main-content">
+
+    <h3 class="section-heading">
+        <i class="bi bi-speedometer2"></i> System Overview
+    </h3>
+
+    <div class="row g-3">
+
+        <div class="col-12 col-sm-6 col-xl-3">
+            <div class="stat-card">
+                <div class="stat-icon blue">
+                    <i class="bi bi-building"></i>
+                </div>
+                <div>
+                    <h3 id="totalAssets">--</h3>
+                    <p>Total Registered Assets</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-12 col-sm-6 col-xl-3">
+            <div class="stat-card">
+                <div class="stat-icon green">
+                    <i class="bi bi-clipboard-data"></i>
+                </div>
+                <div>
+                    <h3 id="totalIssues">--</h3>
+                    <p>Total Complaints</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-12 col-sm-6 col-xl-3">
+            <div class="stat-card">
+                <div class="stat-icon orange">
+                    <i class="bi bi-clock-history"></i>
+                </div>
+                <div>
+                    <h3 id="pendingIssues">--</h3>
+                    <p>Pending Complaints</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-12 col-sm-6 col-xl-3">
+            <div class="stat-card">
+                <div class="stat-icon purple">
+                    <i class="bi bi-check-circle"></i>
+                </div>
+                <div>
+                    <h3 id="resolvedIssues">--</h3>
+                    <p>Resolved Complaints</p>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <section class="content-panel">
+
+        <div class="panel-header">
+            <h3><i class="bi bi-megaphone-fill"></i> Recent Complaints</h3>
+            <a href="/issues.html" class="primary-btn">
+                View All Complaints <i class="bi bi-arrow-right"></i>
+            </a>
+        </div>
+
+        <div class="table-responsive">
+            <table class="table table-hover">
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Category</th>
+                        <th>Description</th>
+                        <th>Location</th>
+                        <th>Priority</th>
+                        <th>Status</th>
+                    </tr>
+                </thead>
+
+                <tbody id="complaintsTable">
+                    <tr>
+                        <td colspan="6" id="loadingMessage">
+                            Loading complaint information...
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+    </section>
+
+    <h3 class="section-heading mt-4">
+        <i class="bi bi-lightning-charge-fill"></i> Quick Access
+    </h3>
+
+    <div class="row g-4">
+
+        <div class="col-12 col-lg-6" id="assetManagementCard" style="display:none;">
+            <a href="/assets.html" class="quick-card quick-blue">
+                <i class="bi bi-buildings"></i>
+                <div>
+                    <h4>Asset Management</h4>
+                    <p>Register, monitor and manage public infrastructure assets.</p>
+                </div>
+                <i class="bi bi-arrow-right-circle ms-auto"></i>
+            </a>
+        </div>
+
+        <div class="col-12 col-lg-6">
+            <a href="/issues.html" class="quick-card quick-purple">
+                <i class="bi bi-clipboard-check"></i>
+                <div>
+                    <h4>Complaint Tracking</h4>
+                    <p>View and track reported infrastructure problems.</p>
+                </div>
+                <i class="bi bi-arrow-right-circle ms-auto"></i>
+            </a>
+        </div>
+
+    </div>
+
+</main>
+
+<footer class="footer">
+    <span>© 2026 Karnataka Infrastructure Monitor</span>
+    <span>Public Infrastructure and Asset Monitoring System | Karnataka</span>
+    <span>Building a Better Karnataka</span>
+</footer>
+
+<script>
+
+// Display today's date
+document.getElementById("todayDate").textContent =
+    new Date().toLocaleDateString("en-IN", {
+        day: "2-digit",
+        month: "short",
+        year: "numeric"
+    });
+
+// Load the logged-in user's role and show permitted navigation
+async function loadRoleNavigation() {
+    try {
+        const response = await fetch("/api/auth/me");
+
+        if (!response.ok) {
+            document.getElementById("loggedInName").textContent = "Guest";
+            return;
+        }
+
+        const user = await response.json();
+
+        document.getElementById("loggedInName").textContent =
+            user.fullName || "User";
+
+        if (user.role === "ADMIN") {
+            document.getElementById("assetsNavLink").style.display = "inline-block";
+            document.getElementById("adminLink").style.display = "inline-block";
+            document.getElementById("assetManagementCard").style.display = "block";
+        }
+
+        if (user.role === "SUPER_ADMIN") {
+            document.getElementById("assetsNavLink").style.display = "inline-block";
+            document.getElementById("superAdminLink").style.display = "inline-block";
+            document.getElementById("assetManagementCard").style.display = "block";
+        }
+
+    } catch (error) {
+        console.error("Unable to load user role:", error);
+        document.getElementById("loggedInName").textContent = "Guest";
+    }
+}
+
+// Load dashboard information from backend
+async function loadDashboard() {
+    try {
+        const [assetResponse, issueResponse] = await Promise.all([
+            fetch("/api/assets"),
+            fetch("/api/issues")
+        ]);
+
+        if (!assetResponse.ok || !issueResponse.ok) {
+            throw new Error("Could not load dashboard information");
+        }
+
+        const assets = await assetResponse.json();
+        const issues = await issueResponse.json();
+
+        const totalAssets = assets.length;
+        const totalIssues = issues.length;
+
+        const resolved = issues.filter(issue =>
+            (issue.status || "").toLowerCase() === "resolved"
+        ).length;
+
+        const pending = totalIssues - resolved;
+
+        document.getElementById("totalAssets").textContent = totalAssets;
+        document.getElementById("totalIssues").textContent = totalIssues;
+        document.getElementById("pendingIssues").textContent = pending;
+        document.getElementById("resolvedIssues").textContent = resolved;
+
+        const latestIssues = [...issues].sort((a, b) =>
+            Number(b.id) - Number(a.id)
+        ).slice(0, 5);
+
+        const table = document.getElementById("complaintsTable");
+        table.innerHTML = "";
+
+        if (latestIssues.length === 0) {
+            table.innerHTML = `
+                <tr>
+                    <td colspan="6" class="text-center py-4">
+                        No complaints have been reported yet.
+                    </td>
+                </tr>`;
+            return;
+        }
+
+        latestIssues.forEach(issue => {
+            const status = issue.status || "Reported";
+            const statusClass = status.toLowerCase().replace(/\s+/g, "-");
+
+            const row = document.createElement("tr");
+
+            const values = [
+                issue.id,
+                issue.category || "-",
+                issue.description || "-",
+                issue.location || "-",
+                issue.priority || "Medium",
+                status
+            ];
+
+            values.forEach((value, index) => {
+                const cell = document.createElement("td");
+
+                if (index === 4) {
+                    cell.textContent = value;
+                    cell.className = "priority";
+
+                } else if (index === 5) {
+                    const badge = document.createElement("span");
+                    badge.className = "status " + statusClass;
+                    badge.textContent = value;
+                    cell.appendChild(badge);
+
+                } else {
+                    cell.textContent = value;
+                }
+
+                row.appendChild(cell);
+            });
+
+            table.appendChild(row);
+        });
+
+    } catch (error) {
+        console.error("Dashboard error:", error);
+
+        document.getElementById("complaintsTable").innerHTML = `
+            <tr>
+                <td colspan="6" class="text-center text-danger py-4">
+                    Unable to load information. Please check that the
+                    Spring Boot application is running.
+                </td>
+            </tr>`;
+
+        document.getElementById("totalAssets").textContent = "!";
+        document.getElementById("totalIssues").textContent = "!";
+        document.getElementById("pendingIssues").textContent = "!";
+        document.getElementById("resolvedIssues").textContent = "!";
+    }
+}
+
+loadRoleNavigation();
+loadDashboard();
+
+</script>
+
+</body>
+</html>

@@ -1,0 +1,324 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Login | Karnataka Infrastructure Monitor</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet">
+
+    <style>
+        body {
+            min-height: 100vh;
+            background: linear-gradient(135deg, #e8f0ff, #f5f7fa);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-family: "Segoe UI", Arial, sans-serif;
+            padding: 20px;
+        }
+
+        .login-card {
+            width: 100%;
+            max-width: 470px;
+            background: white;
+            padding: 35px;
+            border-radius: 16px;
+            box-shadow: 0 8px 30px rgba(0,0,0,0.08);
+        }
+
+        .brand {
+            color: #174ea6;
+            font-weight: 800;
+        }
+
+        .role-card {
+            border: 2px solid #e1e8f2;
+            border-radius: 12px;
+            padding: 17px;
+            margin-bottom: 13px;
+            cursor: pointer;
+            transition: .2s;
+            text-align: center;
+        }
+
+        .role-card:hover {
+            border-color: #174ea6;
+            background: #f4f8ff;
+        }
+
+        .role-card i {
+            font-size: 30px;
+            color: #174ea6;
+        }
+
+        .role-card h5 {
+            color: #18365d;
+            font-weight: 700;
+            margin-top: 8px;
+            margin-bottom: 3px;
+        }
+
+        .role-card p {
+            color: #718096;
+            margin: 0;
+            font-size: 13px;
+        }
+
+        .btn-login {
+            background: #174ea6;
+            color: white;
+        }
+
+        .btn-login:hover {
+            background: #103b80;
+            color: white;
+        }
+
+        .hidden {
+            display: none;
+        }
+
+        .back-link {
+            cursor: pointer;
+            color: #174ea6;
+            font-weight: 600;
+            text-decoration: none;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="login-card">
+
+    <div class="text-center mb-4">
+
+        <h3 class="brand">Karnataka Infrastructure Monitor</h3>
+
+        <p class="text-muted">
+            Building a Better and Well-Maintained Karnataka
+        </p>
+
+    </div>
+
+
+    <!-- ROLE SELECTION -->
+
+    <div id="roleSelection">
+
+        <h4 class="text-center">Welcome Back!</h4>
+
+        <p class="text-center text-secondary mb-4">
+            Select your account type to continue.
+        </p>
+
+        <div class="role-card" onclick="selectRole('CITIZEN')">
+
+            <i class="bi bi-person-circle"></i>
+
+            <h5>Citizen</h5>
+
+            <p>Login as a registered citizen</p>
+
+        </div>
+
+        <div class="role-card" onclick="selectRole('ADMIN')">
+
+            <i class="bi bi-person-gear"></i>
+
+            <h5>Department Admin</h5>
+
+            <p>Login as an approved department administrator</p>
+
+        </div>
+
+        <div class="role-card" onclick="selectRole('SUPER_ADMIN')">
+
+            <i class="bi bi-shield-lock"></i>
+
+            <h5>Super Admin</h5>
+
+            <p>Login as the system administrator</p>
+
+        </div>
+
+        <div class="text-center mt-4">
+
+            <a href="/" class="text-decoration-none">
+                <i class="bi bi-arrow-left"></i> Back to Home
+            </a>
+
+        </div>
+
+    </div>
+
+
+    <!-- LOGIN FORM -->
+
+    <div id="loginSection" class="hidden">
+
+        <div class="text-center mb-4">
+
+            <h4 id="selectedRoleTitle">Login</h4>
+
+            <p class="text-secondary">
+                Enter your registered email and password.
+            </p>
+
+        </div>
+
+        <div id="message" class="alert alert-danger hidden">
+            Invalid email or password, or your account is not approved.
+        </div>
+
+        <form action="/login" method="POST">
+
+            <div class="mb-3">
+
+                <label class="form-label">Email Address</label>
+
+                <input
+                    type="email"
+                    name="username"
+                    class="form-control"
+                    placeholder="Enter your registered email"
+                    required>
+
+            </div>
+
+            <div class="mb-3">
+
+                <label class="form-label">Password</label>
+
+                <input
+                    type="password"
+                    name="password"
+                    class="form-control"
+                    placeholder="Enter your password"
+                    required>
+
+            </div>
+
+            <button type="submit" class="btn btn-login w-100 py-2">
+                <i class="bi bi-box-arrow-in-right"></i> Login
+            </button>
+
+        </form>
+
+        <div id="registrationLinks" class="text-center mt-4">
+
+            <p id="citizenRegister" class="hidden">
+                New Citizen?
+                <a href="/citizen-register.html">Create an account</a>
+            </p>
+
+            <p id="adminRegister" class="hidden">
+                New Department Admin?
+                <a href="/admin-register.html">Register here</a>
+            </p>
+
+        </div>
+
+        <div class="text-center mt-3">
+
+            <a class="back-link" onclick="goBack()">
+                <i class="bi bi-arrow-left"></i> Choose another role
+            </a>
+
+        </div>
+
+    </div>
+
+</div>
+
+
+<script>
+
+let selectedRole = "";
+
+function selectRole(role) {
+
+    selectedRole = role;
+
+    document.getElementById("roleSelection").classList.add("hidden");
+    document.getElementById("loginSection").classList.remove("hidden");
+
+    document.getElementById("citizenRegister").classList.add("hidden");
+    document.getElementById("adminRegister").classList.add("hidden");
+
+    if (role === "CITIZEN") {
+
+        document.getElementById("selectedRoleTitle").textContent =
+            "Citizen Login";
+
+        document.getElementById("citizenRegister").classList.remove("hidden");
+
+    }
+
+    else if (role === "ADMIN") {
+
+        document.getElementById("selectedRoleTitle").textContent =
+            "Department Admin Login";
+
+        document.getElementById("adminRegister").classList.remove("hidden");
+
+    }
+
+    else if (role === "SUPER_ADMIN") {
+
+        document.getElementById("selectedRoleTitle").textContent =
+            "Super Admin Login";
+
+    }
+
+}
+
+function goBack() {
+
+    document.getElementById("loginSection").classList.add("hidden");
+    document.getElementById("roleSelection").classList.remove("hidden");
+
+}
+
+const params = new URLSearchParams(window.location.search);
+
+if (params.has("error")) {
+
+    document.getElementById("roleSelection").classList.add("hidden");
+    document.getElementById("loginSection").classList.remove("hidden");
+
+    document.getElementById("message").classList.remove("hidden");
+
+    const role = params.get("role");
+
+    if (role === "CITIZEN" || role === "ADMIN" || role === "SUPER_ADMIN") {
+        selectRole(role);
+    } else {
+        selectRole("CITIZEN");
+    }
+
+}
+
+if (params.has("logout")) {
+
+    document.getElementById("message").className =
+        "alert alert-success";
+
+    document.getElementById("message").textContent =
+        "You have successfully logged out.";
+
+    document.getElementById("roleSelection").classList.add("hidden");
+    document.getElementById("loginSection").classList.remove("hidden");
+
+    selectRole("CITIZEN");
+
+}
+
+</script>
+
+</body>
+</html>

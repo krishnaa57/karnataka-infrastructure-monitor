@@ -1,0 +1,545 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Track Complaints | Karnataka Infrastructure Monitor</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet">
+
+    <style>
+        body {
+            background: #f2f6fc;
+            font-family: "Segoe UI", Arial, sans-serif;
+            color: #18365d;
+        }
+
+        .top-header {
+            background: linear-gradient(110deg, #061e43, #104d91);
+            color: white;
+            padding: 20px 5%;
+        }
+
+        .top-header h2 {
+            font-size: 23px;
+            font-weight: 700;
+            margin: 0;
+        }
+
+        .top-header p {
+            margin: 4px 0 0;
+            color: #d6e7ff;
+            font-size: 13px;
+        }
+
+        .navbar-custom {
+            background: white;
+            padding: 12px 4%;
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 10px;
+            box-shadow: 0 3px 12px rgba(0,0,0,.07);
+        }
+
+        .navbar-custom a {
+            text-decoration: none;
+            color: #082b59;
+            padding: 9px 17px;
+            border-radius: 25px;
+            font-weight: 600;
+        }
+
+        .navbar-custom a:hover,
+        .navbar-custom a.active {
+            background: #082b59;
+            color: white;
+        }
+
+        .main-container {
+            max-width: 1350px;
+            margin: 35px auto;
+        }
+
+        .page-title {
+            color: #082b59;
+            font-weight: 750;
+        }
+
+        .filter-box, .table-container {
+            background: white;
+            padding: 25px;
+            border-radius: 14px;
+            box-shadow: 0 4px 15px rgba(20,65,120,.07);
+            border: 1px solid #e0e9f6;
+            margin-bottom: 25px;
+        }
+
+        .form-label {
+            font-weight: 600;
+            color: #294663;
+        }
+
+        .form-control, .form-select {
+            padding: 10px 12px;
+            border-color: #d8e3f0;
+            border-radius: 8px;
+        }
+
+        .table th {
+            background: #082b59;
+            color: white;
+            white-space: nowrap;
+        }
+
+        .table td {
+            vertical-align: middle;
+        }
+
+        .complaint-photo {
+            width: 85px;
+            height: 65px;
+            object-fit: cover;
+            border-radius: 7px;
+            border: 1px solid #d8e3f0;
+        }
+
+        .footer {
+            background: #061f45;
+            color: white;
+            padding: 22px 5%;
+            text-align: center;
+            font-size: 13px;
+            margin-top: 40px;
+        }
+    </style>
+</head>
+
+<body>
+
+<header class="top-header">
+    <div class="container">
+        <h2><i class="bi bi-buildings-fill"></i> Karnataka Infrastructure Monitor</h2>
+        <p>Building a Better and Well-Maintained Karnataka</p>
+    </div>
+</header>
+
+<nav class="navbar-custom">
+
+    <a href="/index.html">
+        <i class="bi bi-house"></i> Home
+    </a>
+
+    <a href="/dashboard.html">
+        <i class="bi bi-grid"></i> Dashboard
+    </a>
+
+    <a href="/report.html">
+        <i class="bi bi-exclamation-circle"></i> Report Issue
+    </a>
+
+    <a href="/issues.html" class="active">
+        <i class="bi bi-clipboard-check"></i> Complaints
+    </a>
+
+    <a href="/assets.html" id="assetsNavLink" style="display:none;">
+        <i class="bi bi-buildings"></i> Assets
+    </a>
+
+    <a href="/admin.html" id="adminLink" style="display:none;">
+        <i class="bi bi-gear"></i> Admin
+    </a>
+
+    <a href="/super-admin.html" id="superAdminLink" style="display:none;">
+        <i class="bi bi-shield-lock"></i> Super Admin
+    </a>
+
+</nav>
+
+<div class="container main-container">
+
+    <h2 class="page-title text-center mb-2">Complaint Tracking</h2>
+
+    <p class="text-center text-muted mb-4">
+        View and track public infrastructure complaints across Karnataka.
+    </p>
+
+    <div class="filter-box">
+
+        <h5 class="mb-3">
+            <i class="bi bi-funnel"></i> Search and Filter Complaints
+        </h5>
+
+        <div class="row g-3">
+
+            <div class="col-md-4">
+                <label class="form-label">Search Complaints</label>
+                <input type="text" id="searchInput"
+                    class="form-control"
+                    placeholder="Search description, district, city...">
+            </div>
+
+            <div class="col-md-4">
+                <label class="form-label">Filter by Category</label>
+                <select id="categoryFilter" class="form-select">
+                    <option value="">All Categories</option>
+                    <option>Electricity</option>
+                    <option>Roads</option>
+                    <option>Water Supply</option>
+                    <option>Drainage</option>
+                    <option>Public Toilets</option>
+                    <option>Parks</option>
+                    <option>Bus Shelters</option>
+                    <option>Community Buildings</option>
+                    <option>Other</option>
+                </select>
+            </div>
+
+            <div class="col-md-4">
+                <label class="form-label">Filter by Status</label>
+                <select id="statusFilter" class="form-select">
+                    <option value="">All Statuses</option>
+                    <option>Reported</option>
+                    <option>Under Review</option>
+                    <option>In Progress</option>
+                    <option>Resolved</option>
+                </select>
+            </div>
+
+        </div>
+    </div>
+
+    <div class="table-container">
+
+        <h5 class="mb-3">
+            <i class="bi bi-clipboard-data"></i> Reported Complaints
+        </h5>
+
+        <div class="table-responsive">
+
+            <table class="table table-bordered table-hover">
+
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Category</th>
+                        <th>Description</th>
+                        <th>District</th>
+                        <th>City</th>
+                        <th>Exact Location</th>
+                        <th>Photo</th>
+                        <th>Priority</th>
+                        <th>Department</th>
+                        <th>Status</th>
+                        <th>Google Maps</th>
+                    </tr>
+                </thead>
+
+                <tbody id="issueTable">
+                    <tr>
+                        <td colspan="11" class="text-center">
+                            Loading complaints...
+                        </td>
+                    </tr>
+                </tbody>
+
+            </table>
+
+        </div>
+
+        <p id="resultCount" class="text-muted mb-0"></p>
+
+    </div>
+
+</div>
+
+<footer class="footer">
+    © 2026 Karnataka Infrastructure Monitor |
+    Building a Better and Well-Maintained Karnataka
+</footer>
+
+<script>
+
+// Load the logged-in user's role and display the correct navigation
+async function loadRoleNavigation() {
+    try {
+        const response = await fetch("/api/auth/me");
+
+        if (!response.ok) {
+            return;
+        }
+
+        const user = await response.json();
+
+        if (user.role === "ADMIN") {
+            document.getElementById("assetsNavLink").style.display = "inline-block";
+            document.getElementById("adminLink").style.display = "inline-block";
+        }
+
+        if (user.role === "SUPER_ADMIN") {
+            document.getElementById("assetsNavLink").style.display = "inline-block";
+            document.getElementById("superAdminLink").style.display = "inline-block";
+        }
+
+    } catch (error) {
+        console.error("Unable to load user role:", error);
+    }
+}
+
+let allIssues = [];
+
+async function loadIssues() {
+
+    const table = document.getElementById("issueTable");
+
+    try {
+
+        const response = await fetch("/api/issues");
+
+        if (!response.ok) {
+            throw new Error("Unable to load complaints");
+        }
+
+        allIssues = await response.json();
+
+        displayIssues(allIssues);
+
+    } catch (error) {
+
+        console.error("Complaint loading error:", error);
+
+        table.innerHTML = `
+            <tr>
+                <td colspan="11" class="text-center text-danger">
+                    Error loading complaints.
+                </td>
+            </tr>`;
+
+    }
+}
+
+
+// Display all complaints
+function displayIssues(issues) {
+
+    const table = document.getElementById("issueTable");
+
+    table.innerHTML = "";
+
+    if (issues.length === 0) {
+
+        table.innerHTML = `
+            <tr>
+                <td colspan="11" class="text-center">
+                    No complaints found.
+                </td>
+            </tr>`;
+
+        document.getElementById("resultCount").textContent =
+            "Showing 0 complaints";
+
+        return;
+    }
+
+    issues.forEach(issue => {
+
+        const row = document.createElement("tr");
+
+        const values = [
+            issue.id,
+            issue.category,
+            issue.description,
+            issue.district,
+            issue.city,
+            issue.location
+        ];
+
+        values.forEach(value => {
+
+            const cell = document.createElement("td");
+            cell.textContent = value ?? "";
+            row.appendChild(cell);
+
+        });
+
+        // Photo column
+        const photoCell = document.createElement("td");
+
+        if (issue.photoPath) {
+
+            const photoLink = document.createElement("a");
+
+            photoLink.href = issue.photoPath;
+            photoLink.target = "_blank";
+            photoLink.rel = "noopener noreferrer";
+
+            const photo = document.createElement("img");
+
+            photo.src = issue.photoPath;
+            photo.alt = "Complaint Photo";
+            photo.className = "complaint-photo";
+            photo.loading = "lazy";
+
+            photo.onerror = function() {
+                photoCell.textContent = "Photo unavailable";
+            };
+
+            photoLink.appendChild(photo);
+            photoCell.appendChild(photoLink);
+
+        } else {
+
+            photoCell.textContent = "No photo";
+
+        }
+
+        row.appendChild(photoCell);
+
+        // Priority, department and status
+        const remainingValues = [
+            issue.priority,
+            issue.department,
+            issue.status
+        ];
+
+        remainingValues.forEach(value => {
+
+            const cell = document.createElement("td");
+            cell.textContent = value ?? "";
+            row.appendChild(cell);
+
+        });
+
+        // Google Maps column
+        const mapCell = document.createElement("td");
+
+        const hasGPS =
+            issue.latitude !== null &&
+            issue.latitude !== undefined &&
+            issue.longitude !== null &&
+            issue.longitude !== undefined &&
+            Number.isFinite(Number(issue.latitude)) &&
+            Number.isFinite(Number(issue.longitude));
+
+        let mapURL = "";
+
+        if (hasGPS) {
+
+            mapURL =
+                "https://www.google.com/maps?q=" +
+                encodeURIComponent(issue.latitude + "," + issue.longitude);
+
+        } else {
+
+            const address = [
+                issue.location,
+                issue.city,
+                issue.district,
+                "Karnataka",
+                "India"
+            ].filter(Boolean).join(", ");
+
+            if (address) {
+
+                mapURL =
+                    "https://www.google.com/maps/search/?api=1&query=" +
+                    encodeURIComponent(address);
+
+            }
+
+        }
+
+        if (mapURL) {
+
+            const mapLink = document.createElement("a");
+
+            mapLink.href = mapURL;
+            mapLink.target = "_blank";
+            mapLink.rel = "noopener noreferrer";
+            mapLink.className = "btn btn-sm btn-outline-primary";
+
+            mapLink.innerHTML =
+                '<i class="bi bi-geo-alt-fill"></i> View Map';
+
+            mapCell.appendChild(mapLink);
+
+        } else {
+
+            mapCell.textContent = "Location unavailable";
+
+        }
+
+        row.appendChild(mapCell);
+
+        table.appendChild(row);
+
+    });
+
+    document.getElementById("resultCount").textContent =
+        "Showing " + issues.length + " complaint(s)";
+}
+
+
+// Search and filter complaints
+function filterIssues() {
+
+    const searchText = document.getElementById("searchInput")
+        .value.toLowerCase();
+
+    const selectedCategory = document.getElementById("categoryFilter")
+        .value;
+
+    const selectedStatus = document.getElementById("statusFilter")
+        .value;
+
+    const filteredIssues = allIssues.filter(issue => {
+
+        const searchableText = [
+            issue.description,
+            issue.location,
+            issue.district,
+            issue.city,
+            issue.category
+        ].join(" ").toLowerCase();
+
+        const matchesSearch = searchableText.includes(searchText);
+
+        const matchesCategory =
+            selectedCategory === "" ||
+            issue.category === selectedCategory;
+
+        const matchesStatus =
+            selectedStatus === "" ||
+            issue.status === selectedStatus;
+
+        return matchesSearch && matchesCategory && matchesStatus;
+
+    });
+
+    displayIssues(filteredIssues);
+}
+
+
+// Search input
+document.getElementById("searchInput")
+    .addEventListener("input", filterIssues);
+
+// Category filter
+document.getElementById("categoryFilter")
+    .addEventListener("change", filterIssues);
+
+// Status filter
+document.getElementById("statusFilter")
+    .addEventListener("change", filterIssues);
+
+
+// Load page information
+loadRoleNavigation();
+loadIssues();
+
+</script>
+
+</body>
+</html>
